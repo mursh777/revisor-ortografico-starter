@@ -1,0 +1,24 @@
+# PUNTO DE PARTIDA. Solo trae el modelo. Ustedes agregan los demas servicios (ver ENUNCIADO.md, hitos 2 a 5).
+services:
+  modelo:
+    build: { context: ., dockerfile: Dockerfile.modelo }
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/ping')"]
+      interval: 10s
+      retries: 5
+  api:
+    build: { context: ., dockerfile: Dockerfile.api }
+    environment:
+      BACKEND: http
+      MODEL_URL: http://modelo:8080/invocations
+      API_KEY: ${API_KEY:-mi_clave}
+      RATE_LIMIT: ${RATE_LIMIT:-600}
+      MAX_MB: "5"
+    depends_on: { modelo: { condition: service_healthy } }
+  gateway:
+    build: { context: ./gateway }
+    environment: { HTTPS_PUBLICO: "8443" }
+    ports: ["8443:443", "8081:80"]
+    depends_on: [api]
+  # dashboard:  <- Streamlit
