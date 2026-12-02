@@ -3,4 +3,4 @@ __pycache__/
 *.pyc
 .venv/
 reporte_scale2*.csv
-modelo_exp
+modelo_exp/modelo_exp/
