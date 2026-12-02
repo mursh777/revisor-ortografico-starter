@@ -2,9 +2,9 @@
 services:
   modelo:
     build: { context: ., dockerfile: Dockerfile.modelo }
-    ports: ["8080:8080"]
+    ports: [ "8080:8080" ]
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/ping')"]
+      test: [ "CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/ping')" ]
       interval: 10s
       retries: 5
   api:
@@ -19,6 +19,16 @@ services:
   gateway:
     build: { context: ./gateway }
     environment: { HTTPS_PUBLICO: "8443" }
-    ports: ["8443:443", "8081:80"]
-    depends_on: [api]
-  # dashboard:  <- Streamlit
+    ports: [ "8443:443", "8081:80" ]
+    depends_on: [ api ]
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    environment:
+      API_URL: https://gateway:443
+      API_KEY: ${API_KEY:-mi_clave}
+    ports:
+      - "8501:8501"
+    depends_on:
+      - gateway
