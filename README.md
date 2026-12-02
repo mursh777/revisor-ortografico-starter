@@ -10,23 +10,27 @@ Desde la raíz del repositorio (`revisor-ortografico-starter`), construye y leva
 docker compose up -d --build
 ```
 para revisar el estado de los contenedores y los logs;
+```bash
 docker compose ps
 docker compose logs -f
+```
 
 si deseas detener y eliminar el contenedor ejecuta el siguiente codigo en la termina
 ```bash
 docker compose down
 ```
 ## 2. Puerto y Accesos para probar Imágenes
-Una vez que los servicios se encuentren arriba ejecuta en tu terminal el siguiente codigo.
-Dashboard streamlit http://localhost:8501
-Swagger web debes (aceptar el certificado local si aparece la advertencia), https://localhost:8443/docs
-Servicio de modelo http://localhost:8080
+Una vez que los servicios se encuentren arriba, ejecuta en tu navegador los siguiente enlaces.
+- Dashboard streamlit http://localhost:8501
+- Swagger web debes (aceptar el certificado local si aparece la advertencia), https://localhost:8443/docs
+- Servicio de modelo http://localhost:8080
 
 Tambien puedes probar desde tu terminal la siguiente linea de comandos
+```bash 
 curl -i http://localhots:8501
 curl -i http://localhost:8080/ping
 curl -ik https://localhost:8443/docs
+```
 
 ## 3. Entrenamiento
 Si necesitas generar los artefactos del modelo (modelo/modelo.json) y modelo vocabulario (modelo/vocabulario.json.gz).
